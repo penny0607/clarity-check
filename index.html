@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CLARITY, But Make It Ethical</title>
+<style>
+:root{
+  --ink:#171717; --paper:#fffaf0; --red:#e83a2f; --blue:#153b72;
+  --yellow:#ffd85c; --mint:#b9f5d8; --line:#171717; --muted:#666;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.wrap{max-width:900px;margin:auto;padding:18px 16px 70px}
+.hero{
+  border:3px solid var(--line); border-radius:24px; padding:24px;
+  background:var(--yellow); box-shadow:7px 7px 0 var(--line);
+}
+.eyebrow{font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+h1{font-size:clamp(36px,8vw,72px);line-height:.91;margin:10px 0 14px;letter-spacing:-.055em}
+.hero p{font-size:18px;line-height:1.35;max-width:700px;margin:0}
+.badge{
+  display:inline-block;background:white;border:2px solid var(--line);
+  border-radius:999px;padding:7px 11px;margin-top:16px;font-size:12px;font-weight:800
+}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:24px 0 16px}
+.tab{
+  min-height:68px;border:2px solid var(--line);border-radius:15px;background:white;
+  font-weight:900;padding:10px;cursor:pointer;box-shadow:3px 3px 0 var(--line)
+}
+.tab.active{background:var(--mint);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.panel{display:none}.panel.active{display:block}
+.card{
+  background:white;border:3px solid var(--line);border-radius:22px;padding:22px;
+  box-shadow:6px 6px 0 var(--line);margin-bottom:20px
+}
+h2{font-size:30px;letter-spacing:-.035em;margin:0 0 8px}
+.sub{color:var(--muted);line-height:1.45;margin:0 0 20px}
+label{display:block;font-weight:850;margin:14px 0 7px}
+input,select{
+  width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;
+  padding:14px;background:#fff
+}
+button.primary{
+  width:100%;margin-top:18px;border:2px solid var(--line);border-radius:14px;
+  padding:15px;background:var(--red);color:white;font-weight:950;font-size:17px;
+  box-shadow:4px 4px 0 var(--line);cursor:pointer
+}
+button.primary:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.result{
+  margin-top:20px;padding:20px;border:3px dashed var(--line);
+  border-radius:16px;background:#f7f1ff;display:none
+}
+.result.show{display:block}
+.kicker{text-transform:uppercase;font-weight:900;letter-spacing:.08em;font-size:12px}
+.big{font-size:clamp(36px,9vw,68px);line-height:1;font-weight:950;letter-spacing:-.06em;margin:8px 0}
+.joke{font-size:19px;font-weight:800;line-height:1.3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.stat{border:2px solid var(--line);border-radius:13px;padding:13px;background:white}
+.stat b{display:block;font-size:22px;margin-top:3px}
+.copy{
+  border:2px solid var(--line);background:white;border-radius:10px;padding:10px 13px;
+  font-weight:850;cursor:pointer;margin-top:12px
+}
+.race{
+  border:2px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;background:#fff
+}
+.race.support{border-left:10px solid #2c9b66}.race.oppose{border-left:10px solid var(--red)}
+.race h3{margin:0 0 7px;font-size:21px}
+.pill{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900;margin:2px}
+.amount{font-size:28px;font-weight:950;letter-spacing:-.04em;margin:8px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
+.sources{margin-top:28px;border-top:2px solid var(--line);padding-top:16px}
+.sources a{color:var(--blue);font-weight:700}
+.warning{background:#fff3c4;border:2px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.4}
+@media(max-width:620px){
+  .tabs{grid-template-columns:1fr}.tab{min-height:52px}
+  .grid{grid-template-columns:1fr}
+  .hero{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">A totally normal ethics calculator</div>
+    <h1>CLARITY,<br>but make it ethical.</h1>
+    <p>Compare your finances with Donald Trump’s reported crypto income—or find out whether the crypto political machine has adopted a candidate in your state.</p>
+    <span class="badge">SATIRE • NUMBERS SOURCED • VIBES CONCERNED</span>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="salary">💸 Trump vs. You</button>
+    <button class="tab" data-tab="career">🧑‍💼 Your Crypto Billionaire</button>
+    <button class="tab" data-tab="state">🗳️ Your Crypto Candidate</button>
+  </div>
+
+  <section id="salary" class="panel active">
+    <div class="card">
+      <h2>How long until you catch Trump?</h2>
+      <p class="sub">Enter your annual salary. We’ll compare it with the more than <b>$1.4 billion</b> in crypto income Trump reported for 2025.</p>
+      <label for="salaryInput">Your annual salary</label>
+      <input id="salaryInput" type="number" inputmode="decimal" placeholder="e.g. 85000" min="1">
+      <button class="primary" onclick="calcSalary()">Calculate my path to prosperity</button>
+      <div id="salaryResult" class="result"></div>
+    </div>
+  </section>
+
+  <section id="career" class="panel">
+    <div class="card">
+      <h2>Find your crypto billionaire</h2>
+      <p class="sub">Pick a profession—or use your own salary—to see how an entire 40-year career compares with one year of Trump’s reported crypto income.</p>
+      <label for="profession">Profession</label>
+      <select id="profession" onchange="syncProfession()">
+        <option value="80000">Policy professional — $80,000</option>
+        <option value="65000">Teacher — $65,000</option>
+        <option value="81000">Registered nurse — $81,000</option>
+        <option value="60000">Journalist — $60,000</option>
+        <option value="55000">Social worker — $55,000</option>
+        <option value="150000">Lawyer — $150,000</option>
+        <option value="custom">Enter my own</option>
+      </select>
+      <div id="customWrap" style="display:none">
+        <label for="careerSalary">Annual salary</label>
+        <input id="careerSalary" type="number" inputmode="decimal" placeholder="e.g. 97500" min="1">
+      </div>
+      <button class="primary" onclick="calcCareer()">Meet my billionaire</button>
+      <div id="careerResult" class="result"></div>
+    </div>
+  </section>
+
+  <section id="state" class="panel">
+    <div class="card">
+      <h2>Has crypto adopted your state?</h2>
+      <p class="sub">Choose a state to see selected 2026 spending by Fairshake and affiliated pro-crypto PACs. This is a curated snapshot, not a complete accounting.</p>
+      <label for="stateSelect">State</label>
+      <select id="stateSelect"></select>
+      <button class="primary" onclick="showState()">Reveal my crypto candidates</button>
+      <div id="stateResult" class="result"></div>
+    </div>
+  </section>
+
+  <div class="warning">
+    <b>Important tiny print:</b> This is satire. “Crypto candidate” means a candidate involved in a race where a crypto-focused PAC reported independent expenditures; it does not mean the candidate coordinated with or was “bought by” the PAC. Super PAC spending is legally independent of campaigns.
+  </div>
+
+  <div class="sources">
+    <b>Sources and methodology</b>
+    <p class="note">
+      Trump comparison uses Reuters’ June 30, 2026 review of his annual financial disclosure, reporting more than $1.4 billion in 2025 income from family crypto ventures. Political-spending entries use Tech Influence Watch / Follow the Crypto, which compiles FEC filings, and the FEC committee profile for Fairshake. Amounts are rounded and reflect the cited tracker snapshot available in July 2026.
+    </p>
+    <p class="note">
+      <a href="https://www.reuters.com/world/us/trump-reports-more-than-14-billion-income-crypto-ventures-2026-06-30/" target="_blank">Reuters: Trump crypto income</a> ·
+      <a href="https://www.followthecrypto.org/2026/states" target="_blank">Tech Influence Watch: spending by state</a> ·
+      <a href="https://www.followthecrypto.org/2026/elections" target="_blank">Tech Influence Watch: influenced elections</a> ·
+      <a href="https://www.fec.gov/data/committee/C00835959/" target="_blank">FEC: Fairshake committee profile</a>
+    </p>
+  </div>
+</div>
+
+<script>
+const TRUMP_CRYPTO = 1400000000;
+const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+const num = n => new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(n);
+
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+function calcSalary(){
+  const salary = Number(document.getElementById('salaryInput').value);
+  if(!salary || salary <= 0){ alert('Please enter a salary greater than zero.'); return; }
+  const years = TRUMP_CRYPTO / salary;
+  const year = Math.round(2026 + years);
+  const days = TRUMP_CRYPTO / (salary/365);
+  const r = document.getElementById('salaryResult');
+  r.innerHTML = `
+    <div class="kicker">Estimated time to catch up</div>
+    <div class="big">${num(years)} years</div>
+    <div class="grid">
+      <div class="stat">Your annual salary<b>${money(salary)}</b></div>
+      <div class="stat">Trump’s reported 2025 crypto income<b>$1.4B+</b></div>
+    </div>
+    <p class="joke">At this pace, you’ll pull even around the year ${year.toLocaleString('en-US')}.</p>
+    <p class="note">That is roughly ${Math.round(days).toLocaleString('en-US')} workdays, assuming earning money continues after the heat death of the universe.</p>
+    <button class="copy" onclick="copyText('At my salary, it would take about ${num(years)} years to equal Trump’s reported $1.4B+ in 2025 crypto income. CLARITY!')">Copy result</button>`;
+  r.classList.add('show');
+}
+
+function syncProfession(){
+  document.getElementById('customWrap').style.display =
+    document.getElementById('profession').value === 'custom' ? 'block' : 'none';
+}
+
+function calcCareer(){
+  const select = document.getElementById('profession');
+  let salary = select.value === 'custom' ? Number(document.getElementById('careerSalary').value) : Number(select.value);
+  if(!salary || salary <= 0){ alert('Please enter a salary greater than zero.'); return; }
+  const label = select.options[select.selectedIndex].text.split('—')[0].trim();
+  const lifetime = salary * 40;
+  const pct = lifetime / TRUMP_CRYPTO * 100;
+  const careers = TRUMP_CRYPTO / lifetime;
+  const r = document.getElementById('careerResult');
+  r.innerHTML = `
+    <div class="kicker">Your 40-year career</div>
+    <div class="big">${money(lifetime)}</div>
+    <div class="grid">
+      <div class="stat">Share of Trump’s one-year crypto income<b>${pct.toFixed(pct < 1 ? 2 : 1)}%</b></div>
+      <div class="stat">Careers needed to match it<b>${num(careers)}</b></div>
+    </div>
+    <p class="joke">Congratulations, ${label.toLowerCase()}. Your entire career is approximately ${pct.toFixed(2)}% of one reported Trump crypto year.</p>
+    <p class="note">No career advice is offered, except perhaps “have you considered holding federal office while launching digital assets?”</p>
+    <button class="copy" onclick="copyText('My entire 40-year career would equal about ${pct.toFixed(2)}% of Trump’s reported $1.4B+ in 2025 crypto income.')">Copy result</button>`;
+  r.classList.add('show');
+}
+
+const stateData = {
+  "Alabama":[
+    {name:"Barry Moore",office:"U.S. Senate Republican primary",side:"support",pac:"Defend American Jobs",amount:7415825,src:"https://www.followthecrypto.org/2026/elections/AL-S"}
+  ],
+  "California":[
+    {name:"George Whitesides",office:"CA-27 primary",side:"support",pac:"Protect Progress",amount:476254,src:"https://www.followthecrypto.org/2026/elections/CA-H-27"},
+    {name:"Mike McGuire",office:"CA-01",side:"support",pac:"Protect Progress",amount:260620,src:"https://www.followthecrypto.org/2026/expenditures"},
+    {name:"Hilda Solis",office:"CA-38 Democratic primary",side:"support",pac:"Protect Progress",amount:312846,src:"https://www.followthecrypto.org/2026/expenditures"}
+  ],
+  "Illinois":[
+    {name:"Juliana Stratton",office:"U.S. Senate race",side:"oppose",pac:"Fairshake + Protect Progress",amount:9985734,src:"https://www.followthecrypto.org/2026/elections/IL-S"},
+    {name:"Melissa Bean",office:"IL-08 general election",side:"support",pac:"Protect Progress",amount:557012,src:"https://www.followthecrypto.org/2026/elections/IL-H-08"}
+  ],
+  "Kentucky":[
+    {name:"Andy Barr",office:"U.S. Senate Republican primary",side:"support",pac:"Defend American Jobs + Fellowship PAC",amount:7798735,src:"https://www.followthecrypto.org/2026/states/kentucky"}
+  ],
+  "Maryland":[
+    {name:"Adrian Boafo",office:"MD-05 Democratic primary",side:"support",pac:"Protect Progress",amount:932999,src:"https://www.followthecrypto.org/2026/expenditures"}
+  ],
+  "North Carolina":[
+    {name:"Tim Moore",office:"NC-14 Republican primary",side:"support",pac:"Defend American Jobs",amount:80948,src:"https://www.followthecrypto.org/2026/elections/NC-H-14"}
+  ],
+  "South Dakota":[
+    {name:"Mike Rounds",office:"U.S. Senate Republican primary",side:"support",pac:"Defend American Jobs",amount:411748,src:"https://www.followthecrypto.org/2026/expenditures"}
+  ],
+  "Texas":[
+    {name:"Christian Menefee",office:"TX-18 Democratic primary runoff",side:"support",pac:"Protect Progress",amount:1258395,src:"https://www.followthecrypto.org/2026/expenditures"},
+    {name:"Alexandra Mealer",office:"TX-09 Republican primary runoff",side:"support",pac:"Defend American Jobs",amount:436278,src:"https://www.followthecrypto.org/2026/expenditures"},
+    {name:"Carlos De La Cruz",office:"TX-35 Republican primary runoff",side:"support",pac:"Defend American Jobs",amount:571672,src:"https://www.followthecrypto.org/2026/expenditures"},
+    {name:"Tom Sell",office:"TX-19 Republican primary runoff",side:"support",pac:"Defend American Jobs",amount:263163,src:"https://www.followthecrypto.org/2026/expenditures"}
+  ]
+};
+
+const allStates = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming","District of Columbia"];
+const stateSelect = document.getElementById('stateSelect');
+allStates.forEach(s=>{
+  const o=document.createElement('option');o.value=s;o.textContent=s;stateSelect.appendChild(o);
+});
+stateSelect.value="District of Columbia";
+
+function showState(){
+  const state=stateSelect.value, entries=stateData[state] || [];
+  const r=document.getElementById('stateResult');
+  if(!entries.length){
+    r.innerHTML=`
+      <div class="kicker">${state}</div>
+      <div class="big">No match yet.</div>
+      <p class="joke">Our curated snapshot does not currently include a Fairshake-network expenditure in ${state}.</p>
+      <p class="note">That is not the same as zero crypto-industry influence or spending. The tracker is updated as filings arrive, and this mini-site only embeds selected, clearly sourced examples.</p>
+      <a class="copy" style="display:inline-block;text-decoration:none;color:inherit" href="https://www.followthecrypto.org/2026/states" target="_blank" rel="noopener noreferrer">Check the live tracker ↗</a>`;
+  } else {
+    const total=entries.reduce((a,b)=>a+b.amount,0);
+    r.innerHTML=`
+      <div class="kicker">${state} • selected 2026 expenditures</div>
+      <div class="big">${money(total)}</div>
+      <p class="joke">Congratulations: crypto has entered the chat.</p>
+      ${entries.map(e=>`
+        <div class="race ${e.side}">
+          <span class="pill">${e.side === 'support' ? 'SUPPORTED' : 'OPPOSED'}</span>
+          <span class="pill">${e.pac}</span>
+          <h3>${e.name}</h3>
+          <div>${e.office}</div>
+          <div class="amount">${money(e.amount)}</div>
+          <a class="note" href="${e.src}" target="_blank">View source record ↗</a>
+        </div>`).join('')}
+      <p class="note">Total above adds only the entries embedded in this page and should not be read as a complete statewide total.</p>
+      <button class="copy" onclick="copyText('Selected pro-crypto PAC spending embedded for ${state}: ${money(total)}. Congratulations: crypto has entered the chat.')">Copy result</button>`;
+  }
+  r.classList.add('show');
+}
+
+async function copyText(text){
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      alert('Copied!');
+      return;
+    }
+    const area=document.createElement('textarea');
+    area.value=text; area.setAttribute('readonly','');
+    area.style.position='fixed'; area.style.opacity='0';
+    document.body.appendChild(area); area.select(); area.setSelectionRange(0,99999);
+    const ok=document.execCommand('copy'); document.body.removeChild(area);
+    if(ok){alert('Copied!'); return;}
+    throw new Error('Copy unavailable');
+  }catch(e){prompt('Press and hold to copy:',text);}
+}
+
+['salaryInput','careerSalary'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){ id==='salaryInput' ? calcSalary() : calcCareer(); }
+  });
+});
+
+</script>
+</body>
+</html>
